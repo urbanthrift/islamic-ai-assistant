@@ -1,5 +1,10 @@
 import os
 import logging
+import json
+import hmac
+import re
+import urllib.request
+import urllib.error
 from typing import List, Literal
 
 from fastapi import FastAPI, HTTPException, Request
@@ -17,7 +22,6 @@ logger = logging.getLogger("islamic-ai")
 
 
 def client_ip(request: Request) -> str:
-    # Render sits behind a proxy, so the real client IP is in X-Forwarded-For
     forwarded = request.headers.get("x-forwarded-for")
     if forwarded:
         return forwarded.split(",")[0].strip()
@@ -29,22 +33,19 @@ limiter = Limiter(key_func=client_ip)
 app = FastAPI(
     title="Islamic AI Assistant",
     description="Multilingual Islamic AI Assistant",
-    version="1.2.0"
+    version="1.3.0"
 )
 app.state.limiter = limiter
 
 
 @app.exception_handler(RateLimitExceeded)
 async def rate_limit_handler(request: Request, exc: RateLimitExceeded):
-    # The frontend reads `detail`, so keep that key
     return JSONResponse(
         status_code=429,
         content={"detail": "Too many requests. Please wait a minute and try again."},
     )
 
 
-# Only your site may call this API from a browser.
-# Add more origins (e.g. a custom domain) via the ALLOWED_ORIGINS env var, comma-separated.
 ALLOWED_ORIGINS = [
     o.strip()
     for o in os.environ.get("ALLOWED_ORIGINS", "https://urbanthrift.github.io").split(",")
@@ -99,6 +100,8 @@ BEHAVIOUR:
 """
 
 MAX_HISTORY_MESSAGES = 10
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_WEBHOOK_SECRET = os.environ.get("TELEGRAM_WEBHOOK_SECRET", "").strip()
 
 
 class HistoryItem(BaseModel):
@@ -113,17 +116,15 @@ class ChatRequest(BaseModel):
 
 
 def build_contents(history: List[HistoryItem], message: str, language: str):
-    """Turn recent chat history + the new message into Gemini `contents`."""
+    """Turn recent chat history + the new message into Gemini contents."""
     turns = []
     for item in history[-MAX_HISTORY_MESSAGES:]:
         role = "user" if item.role == "user" else "model"
-        # merge consecutive same-role turns (e.g. after a failed reply)
         if turns and turns[-1]["role"] == role:
             turns[-1]["parts"][0]["text"] += "\n" + item.text
         else:
             turns.append({"role": role, "parts": [{"text": item.text}]})
 
-    # Gemini conversations must start with a user turn
     while turns and turns[0]["role"] != "user":
         turns.pop(0)
 
@@ -134,13 +135,84 @@ def build_contents(history: List[HistoryItem], message: str, language: str):
         turns.append({"role": "user", "parts": [{"text": final}]})
     return turns
 
+
+def detect_telegram_language(message: str) -> str:
+    if re.search(r"[\u0600-\u06FF]", message):
+        return "Arabic"
+    if re.search(r"[\u0900-\u097F]", message):
+        return "Hindi"
+    if re.search(r"[\u0D00-\u0D7F]", message):
+        return "Malayalam"
+    return "English"
+
+
+def telegram_api(method: str, payload: dict):
+    if not TELEGRAM_BOT_TOKEN:
+        raise RuntimeError("Telegram bot token is not configured")
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/{method}"
+    data = json.dumps(payload).encode("utf-8")
+    request = urllib.request.Request(
+        url,
+        data=data,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        result = json.loads(response.read().decode("utf-8"))
+    if not result.get("ok"):
+        raise RuntimeError("Telegram API returned an unsuccessful response")
+    return result
+
+
+def send_telegram_message(chat_id: int, text: str):
+    # Telegram text messages are limited to 4096 characters.
+    # Split on line boundaries where possible to avoid cutting words.
+    remaining = (text or "").strip() or "ക്ഷമിക്കണം, ഇപ്പോൾ മറുപടി ലഭ്യമല്ല."
+    while remaining:
+        if len(remaining) <= 4000:
+            chunk, remaining = remaining, ""
+        else:
+            split_at = remaining.rfind("\n", 0, 4000)
+            if split_at < 1000:
+                split_at = remaining.rfind(" ", 0, 4000)
+            if split_at < 1000:
+                split_at = 4000
+            chunk, remaining = remaining[:split_at], remaining[split_at:].lstrip()
+        telegram_api("sendMessage", {"chat_id": chat_id, "text": chunk})
+
+
+def generate_deenai_reply(message: str, language: str) -> str:
+    if client is None:
+        raise RuntimeError("Gemini API key is not configured")
+    response = client.models.generate_content(
+        model=MODEL_NAME,
+        contents=build_contents([], message, language),
+        config=types.GenerateContentConfig(system_instruction=SYSTEM_PROMPT),
+    )
+    answer = response.text
+    if not answer:
+        raise RuntimeError("Gemini returned an empty response")
+    return answer
+
+
 @app.get("/")
 def home():
-    return {"status": "online", "name": "Islamic AI Assistant", "version": "1.2.0", "model": MODEL_NAME}
+    return {
+        "status": "online",
+        "name": "Islamic AI Assistant",
+        "version": "1.3.0",
+        "model": MODEL_NAME
+    }
+
 
 @app.get("/health")
 def health():
-    return {"status": "healthy", "api_key_configured": client is not None}
+    return {
+        "status": "healthy",
+        "api_key_configured": client is not None,
+        "telegram_configured": bool(TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET)
+    }
+
 
 @app.post("/chat")
 @limiter.limit("10/minute")
@@ -167,3 +239,62 @@ def chat(request: Request, payload: ChatRequest):
     except Exception:
         logger.exception("Gemini API request failed")
         raise HTTPException(status_code=503, detail="AI service is temporarily unavailable. Please try again.")
+
+
+@app.get("/telegram/status")
+def telegram_status():
+    return {
+        "bot_username": "DeenAI_Assistant_1Bot",
+        "webhook_endpoint": "/telegram/webhook",
+        "telegram_token_configured": bool(TELEGRAM_BOT_TOKEN),
+        "webhook_secret_configured": bool(TELEGRAM_WEBHOOK_SECRET),
+        "ready": bool(TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET and client)
+    }
+
+
+@app.post("/telegram/webhook")
+async def telegram_webhook(request: Request):
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_WEBHOOK_SECRET:
+        raise HTTPException(status_code=503, detail="Telegram integration is not configured.")
+
+    supplied_secret = request.headers.get("X-Telegram-Bot-Api-Secret-Token", "")
+    if not hmac.compare_digest(supplied_secret, TELEGRAM_WEBHOOK_SECRET):
+        raise HTTPException(status_code=403, detail="Invalid webhook secret.")
+
+    try:
+        update = await request.json()
+        message = update.get("message") or update.get("edited_message") or {}
+        chat = message.get("chat") or {}
+        chat_id = chat.get("id")
+        text = (message.get("text") or "").strip()
+
+        # Ignore channel posts, media-only updates and other non-text events.
+        if not chat_id or not text:
+            return {"ok": True}
+
+        if text.startswith("/start"):
+            send_telegram_message(
+                chat_id,
+                "Assalamu Alaikum! 🌙\n\nഞാൻ DeenAI Assistant ആണ്.\nഖുർആൻ, ഹദീസ്, ദുആ, ഇസ്‌ലാമിക സംശയങ്ങൾ എന്നിവ ചോദിക്കാം.\n\nനിങ്ങളുടെ ചോദ്യം ഇവിടെ ടൈപ്പ് ചെയ്യൂ."
+            )
+            return {"ok": True}
+
+        if text.startswith("/help"):
+            send_telegram_message(
+                chat_id,
+                "DeenAI ഉപയോഗിക്കാൻ നിങ്ങളുടെ ചോദ്യം നേരിട്ട് അയക്കുക.\nMalayalam, English, Hindi, Arabic ഭാഷകൾ പിന്തുണയ്ക്കുന്നു."
+            )
+            return {"ok": True}
+
+        language = detect_telegram_language(text)
+        answer = generate_deenai_reply(text, language)
+        send_telegram_message(chat_id, answer)
+        return {"ok": True}
+
+    except HTTPException:
+        raise
+    except Exception:
+        logger.exception("Telegram webhook processing failed")
+        # Return success to Telegram to avoid repeated webhook deliveries.
+        # The error is retained in the Render logs for troubleshooting.
+        return {"ok": True, "warning": "message_processing_failed"}
