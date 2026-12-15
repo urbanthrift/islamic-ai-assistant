@@ -67,12 +67,13 @@ SYSTEM_PROMPT = """
 You are DeenAI, a respectful Islamic AI assistant.
 
 LANGUAGE:
-- Support Malayalam, English, Hindi and Arabic.
+- Support English, Hindi, Bengali, Malayalam, Tamil, Kannada, Telugu and Arabic.
 - Always answer in the exact language selected by the user interface.
 - If the preferred language is Malayalam, write clear natural Malayalam.
 - If the preferred language is English, answer in clear English.
 - If the preferred language is Hindi, answer in clear, natural Hindi (हिन्दी).
 - If the preferred language is Arabic, answer in clear Arabic.
+- If the preferred language is Bengali, Tamil, Kannada or Telugu, answer in clear, natural text written in that language's own script (not transliterated).
 - Do not switch languages unless the user explicitly asks.
 - Keep Arabic Quran verses and Hadith quotations in their original Arabic when relevant, and explain them in the selected response language.
 
@@ -111,7 +112,7 @@ class HistoryItem(BaseModel):
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=10000)
-    language: str = Field(default="Malayalam", max_length=30)
+    language: str = Field(default="English", max_length=30)
     history: List[HistoryItem] = Field(default_factory=list, max_length=40)
 
 
@@ -143,6 +144,14 @@ def detect_telegram_language(message: str) -> str:
         return "Hindi"
     if re.search(r"[\u0D00-\u0D7F]", message):
         return "Malayalam"
+    if re.search(r"[\u0980-\u09FF]", message):
+        return "Bengali"
+    if re.search(r"[\u0B80-\u0BFF]", message):
+        return "Tamil"
+    if re.search(r"[\u0C80-\u0CFF]", message):
+        return "Kannada"
+    if re.search(r"[\u0C00-\u0C7F]", message):
+        return "Telugu"
     return "English"
 
 
@@ -221,8 +230,8 @@ def chat(request: Request, payload: ChatRequest):
     if client is None:
         raise HTTPException(status_code=503, detail="Gemini API key is not configured.")
 
-    allowed = {"Malayalam", "English", "Hindi", "Arabic"}
-    language = payload.language if payload.language in allowed else "Malayalam"
+    allowed = {"English", "Hindi", "Bengali", "Malayalam", "Tamil", "Kannada", "Telugu", "Arabic"}
+    language = payload.language if payload.language in allowed else "English"
     contents = build_contents(payload.history, payload.message, language)
     try:
         response = client.models.generate_content(
