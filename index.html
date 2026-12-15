@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#061d18">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -135,6 +135,67 @@ select,.reader-settings select,.translation-settings select,.tasbih-card select{
 @media(max-width:600px){.sidebar{background:linear-gradient(180deg,#fffefa,#f0f4ec)!important;border-bottom-color:rgba(35,91,62,.16)!important}.sidebar-footer{border-top:1px solid rgba(35,91,62,.14)!important}.history-list{background:transparent!important}}
 </style>
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap">
+<style id="deenai-v2">
+html[data-theme=dark]{--glass:rgba(10,38,29,.72);--navbg:rgba(4,22,16,.88);--ring:rgba(216,180,95,.28);--herobg:linear-gradient(145deg,#15523b,#08261b 70%)}
+html[data-theme=light]{--glass:rgba(255,254,250,.82);--navbg:rgba(255,254,250,.9);--ring:rgba(35,91,62,.2);--herobg:linear-gradient(145deg,#e4efe2,#fbf9f0 75%)}
+body{font-family:"Noto Sans Malayalam",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.ayah-arabic,.item-arabic,.surah-arabic,.tasbih-ar,.quran-intro h2,.module-intro h2{font-family:Amiri,"Noto Naskh Arabic","Times New Roman",serif}
+button:active{transform:scale(.97)}
+.chat-panel,.content-card,.ayah-card,.surah-card,.category-card,.prayer-tile,.quran-intro,.module-intro{border-radius:20px}
+html[data-theme] .hero.v2{position:relative;overflow:hidden;text-align:left;padding:20px 18px;margin:8px 0 20px;border-radius:26px;background:var(--herobg)!important;border:1px solid var(--ring)!important}
+.hero.v2:before{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23d8b45f' stroke-width='1'%3E%3Crect x='15' y='15' width='30' height='30'/%3E%3Crect x='15' y='15' width='30' height='30' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E")}
+.hero.v2>*{position:relative}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hero.v2 h1{font-size:26px;margin:4px 0}.hero.v2 .crescent{font-size:42px;line-height:1}
+.greet{font-family:Amiri,serif;font-size:20px;color:var(--gold)}
+.hero.v2 .sub,.hero.v2 .date{margin:3px 0;font-size:13px}
+.np{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;border-radius:18px;background:var(--glass);border:1px solid var(--ring);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.np small{display:block;font-size:10px;letter-spacing:2px;color:var(--gold)}.np strong{display:block;font-size:20px;color:var(--gold2)}
+.np-r{text-align:right}.np-r b{font-size:24px;font-variant-numeric:tabular-nums;color:var(--gold2)}
+.np-btn{background:linear-gradient(135deg,#e8ca7c,#c9a14a);color:#10251b;border:0;border-radius:12px;padding:9px 13px;font-weight:700}
+.features{gap:12px}.feature{border-radius:18px}
+.feature .emoji{width:46px;height:46px;margin:0 auto 8px;display:grid;place-items:center;border-radius:50%;background:rgba(216,180,95,.13);font-size:23px}
+html[data-theme] .message.user{background:linear-gradient(135deg,#e8ca7c,#c9a14a)!important;color:#10251b!important;border-radius:18px 18px 4px 18px}
+html[data-theme] .message.user small{color:#5b4515!important}
+html[data-theme] .message.bot{background:var(--glass)!important;border-radius:18px 18px 18px 4px;backdrop-filter:blur(6px)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 15px 0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--ring);background:var(--glass);color:var(--gold2);border-radius:20px;padding:8px 13px;font-size:12.5px;white-space:nowrap}
+#themeBtn{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:9px 11px}
+#bnav,#sheet{display:none}
+@media(max-width:760px){
+ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ .app{display:block}
+ .sidebar{width:100%;position:sticky;top:0;z-index:40;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;border:0;border-bottom:1px solid var(--border)!important;background:var(--navbg)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:none!important}
+ .sidebar .new-btn,.sidebar .section-label,.sidebar-footer{display:none}
+ .brand{border:0!important;padding:0}.brand img{width:36px;height:36px}.brand h2{font-size:18px}.brand small{font-size:10px}
+ .history-list{flex-direction:row;overflow-x:auto;max-height:none;width:100%}.history-list:empty{display:none}
+ .history-item{flex:0 0 auto;max-width:150px;border:1px solid var(--border);font-size:12px;padding:6px 9px}
+ .main{padding:14px 14px 0}
+ .features{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px}
+ .feature{min-height:0;padding:11px 3px;border-radius:16px}.feature .emoji{width:40px;height:40px;font-size:20px}.feature strong{font-size:10.5px;line-height:1.25;display:block}
+ #deenaiAiFab{bottom:94px!important;right:14px}
+ #bnav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;height:64px;padding:6px;gap:4px;border-radius:22px;background:var(--navbg);border:1px solid var(--ring);box-shadow:0 12px 34px rgba(0,0,0,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+ #bnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;color:var(--muted);font-size:10.5px;border-radius:16px;transition:all .2s}
+ #bnav button span{font-size:20px;line-height:1}
+ #bnav button.on{color:#10251b;background:linear-gradient(135deg,#e8ca7c,#c9a14a);font-weight:700}
+ #sheet{display:block;position:fixed;inset:0;z-index:80;visibility:hidden;pointer-events:none}
+ #sheet.open{visibility:visible;pointer-events:auto}
+ .sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .25s}#sheet.open .sheet-bg{opacity:1}
+ .sheet-body{position:absolute;left:0;right:0;bottom:0;padding:12px 16px calc(24px + env(safe-area-inset-bottom));background:var(--bg);border-radius:26px 26px 0 0;border-top:1px solid var(--ring);transform:translateY(100%);transition:transform .28s ease}
+ #sheet.open .sheet-body{transform:none}
+ .grab{width:42px;height:4px;border-radius:4px;background:var(--ring);margin:0 auto 14px}
+ .sheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ .sheet-grid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px;border-radius:16px;background:var(--panel);border:1px solid var(--border);color:var(--gold2);font-size:11.5px}
+ .sheet-grid button span{font-size:24px}
+}
+</style>
+<script>
+(function(){var t;try{t=localStorage.getItem('deenTheme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';
+window.setDeenTheme=function(n,save){document.documentElement.setAttribute('data-theme',n);var s=document.getElementById('deenai-premium-light-theme');if(s)s.disabled=(n==='dark');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=n==='dark'?'#041711':'#f6f4eb';if(save){try{localStorage.setItem('deenTheme',n)}catch(e){}}var b=document.getElementById('themeBtn');if(b)b.textContent=n==='dark'?'☀️':'🌙'};
+setDeenTheme(t)})();
+</script>
 </head>
 <body>
 <div class="app">
@@ -150,7 +211,7 @@ select,.reader-settings select,.translation-settings select,.tasbih-card select{
 <main class="main">
  <div class="topbar"><h2>السلام عليكم ورحمة الله وبركاته</h2><select id="language" aria-label="Website language"><option value="Malayalam">മലയാളം</option><option value="English">English</option><option value="Hindi">हिन्दी</option><option value="Arabic">العربية</option></select></div>
  <div id="homePage">
-  <section class="hero"><div class="crescent">☪</div><h1>Welcome to DeenAI</h1><p>നിങ്ങളുടെ ഇസ്‌ലാമിക അറിവുകളുടെ വിശ്വസ്ത സഹായി</p><div class="tagline">LEARN • ASK • GROW</div></section>
+  <section class="hero v2"><div class="hero-top"><div><div class="greet" id="greet">السلام عليكم</div><h1>Welcome to DeenAI</h1><p class="sub">നിങ്ങളുടെ ഇസ്‌ലാമിക അറിവുകളുടെ വിശ്വസ്ത സഹായി</p><p class="date" id="dateLine"></p></div><div class="crescent">☪</div></div><div class="np"><div><small>NEXT PRAYER</small><strong id="npName">—</strong></div><div class="np-r"><b id="npCd"></b><small id="npAt"></small></div></div></section>
   <h3 style="color:var(--gold2)">Explore Islamic Knowledge</h3>
   <section class="features">
    <button class="feature" onclick="openQuran()"><span class="emoji">📖</span><strong>Quran Learning</strong></button>
@@ -166,7 +227,8 @@ select,.reader-settings select,.translation-settings select,.tasbih-card select{
    <button class="feature" onclick="openSalah()"><span class="emoji">🕌</span><strong>നമസ്കാരം പഠിക്കാം</strong></button>
   </section>
   <section class="chat-panel"><div class="chat-heading"><h3>☪ Ask DeenAI</h3><button onclick="newChat()">＋ New Chat</button></div>
-   <div id="messages" class="messages"></div>
+   <div class="chips"><button class="chip" onclick="featureAsk('നമസ്കാരം എങ്ങനെയാണ് നിർവഹിക്കേണ്ടത്?')">🕌 നമസ്കാര രീതി</button><button class="chip" onclick="featureAsk('സകാത്ത് എന്താണ്, ആർക്കാണ് നിർബന്ധം?')">💰 സകാത്ത്</button><button class="chip" onclick="featureAsk('ഒരു ദിവസത്തെ ദുആ പറഞ്ഞുതരൂ')">🤲 ഇന്നത്തെ ദുആ</button><button class="chip" onclick="featureAsk('റമദാനിന്റെ ശ്രേഷ്ഠത എന്താണ്?')">🌙 റമദാൻ</button></div>
+    <div id="messages" class="messages"></div>
    <div class="input-area"><button class="icon-btn" onclick="startVoice()" title="Voice input">🎙️</button><input id="userInput" placeholder="ഇവിടെ ചോദ്യം എഴുതുക..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="send-btn" id="sendButton" onclick="sendMessage()">Send</button></div>
    <div class="status" id="status">DeenAI AI Assistant</div>
   </section>
@@ -437,6 +499,39 @@ function toggleDeenAIAssistant(open){const overlay=document.getElementById('deen
    const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
    frame.srcdoc=new TextDecoder('utf-8').decode(bytes);
  }
+})();
+</script>
+<nav id="bnav" aria-label="Main"><button data-t="home" onclick="closeModules()"><span>🏠</span>Home</button><button data-t="ask" onclick="v2Ask()"><span>💬</span>Ask</button><button data-t="quran" onclick="openQuran()"><span>📖</span>Quran</button><button data-t="prayer" onclick="openPrayer()"><span>🕌</span>Prayer</button><button data-t="more" onclick="v2Sheet(true)"><span>⋯</span>More</button></nav>
+<div id="sheet"><div class="sheet-bg" onclick="v2Sheet(false)"></div><div class="sheet-body"><div class="grab"></div><div class="sheet-grid" id="sheetGrid"></div></div></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id),p=n=>String(n).padStart(2,'0');
+window.v2Sheet=o=>$('sheet').classList.toggle('open',o);
+window.v2Ask=()=>{closeModules();setTimeout(()=>document.querySelector('.chat-panel').scrollIntoView({behavior:'smooth'}),60)};
+const items=[['📚','Hadith','openHadith()'],['🤲','Dua','openDua()'],['🧭','Qibla','openQibla()'],['🌙','Calendar','openCalendar()'],['📿','Tasbih','openTasbih()'],['🕌','നമസ്കാരം','openSalah()'],['🧒','Kids','openKids()'],['👶','Baby Names','openBabyNames()'],['✨','Reminder','openDailyReminder()'],['＋','New Chat','closeModules();newChat()'],['🌓','Theme','setDeenTheme(document.documentElement.dataset.theme==="dark"?"light":"dark",true)'],['⌫','Clear chats','clearHistory()']];
+$('sheetGrid').innerHTML=items.map(i=>`<button onclick="v2Sheet(false);${i[2]}"><span>${i[0]}</span>${i[1]}</button>`).join('');
+const tb=document.createElement('button');tb.id='themeBtn';tb.type='button';tb.onclick=()=>setDeenTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true);document.querySelector('.topbar').appendChild(tb);setDeenTheme(document.documentElement.dataset.theme);
+function sync(){const vis=id=>getComputedStyle($(id)).display!=='none';let a='more';if(vis('homePage'))a='home';else if(vis('quranPage'))a='quran';else if(vis('prayerPage'))a='prayer';document.querySelectorAll('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.t===a))}
+document.addEventListener('click',()=>setTimeout(sync,80));sync();
+const h=new Date().getHours();$('greet').textContent='السلام عليكم • '+(h<5?'ശുഭ രാത്രി':h<12?'സുപ്രഭാതം':h<16?'ശുഭ മധ്യാഹ്നം':h<20?'ശുഭ സായാഹ്നം':'ശുഭ രാത്രി');
+try{let hj;try{hj=new Intl.DateTimeFormat('ml-IN-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){hj=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}
+$('dateLine').textContent=hj+' • '+new Date().toLocaleDateString('ml-IN',{weekday:'long',day:'numeric',month:'short'})}catch(e){}
+const N=[['Fajr','ഫജർ'],['Dhuhr','ളുഹർ'],['Asr','അസർ'],['Maghrib','മഗ്‌രിബ്'],['Isha','ഇശാ']];let times=null,day=new Date().toLocaleDateString('en-CA');
+function tick(){const nm=$('npName'),cd=$('npCd'),at=$('npAt');
+ if(!times){nm.textContent='നമസ്കാര സമയം';cd.innerHTML='<button class="np-btn" onclick="openPrayer()">📍 Enable</button>';at.textContent='';return}
+ const now=new Date();let nx=null;
+ for(const [k,ml] of N){const [a,b]=times[k].slice(0,5).split(':').map(Number),d=new Date();d.setHours(a,b,0,0);if(d>now){nx={ml,d};break}}
+ if(!nx){const [a,b]=times.Fajr.slice(0,5).split(':').map(Number),d=new Date();d.setDate(d.getDate()+1);d.setHours(a,b,0,0);nx={ml:'ഫജർ',d}}
+ const t=Math.max(0,Math.floor((nx.d-now)/1000));nm.textContent=nx.ml;cd.textContent=p(t/3600|0)+':'+p(t%3600/60|0)+':'+p(t%60);at.textContent=nx.d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ if(new Date().toLocaleDateString('en-CA')!==day){day=new Date().toLocaleDateString('en-CA');load()}}
+async function load(){let c=null;try{c=JSON.parse(localStorage.deenCoords||'null')}catch(e){}
+ if(!c){times=null;tick();return}
+ const m=typeof prayerMethod!=='undefined'?prayerMethod:'',key=day+'|'+c.lat.toFixed(2)+','+c.lon.toFixed(2)+'|'+m;
+ try{const ch=JSON.parse(localStorage.deenTimes||'null');if(ch&&ch.key===key){times=ch.t;tick();return}}catch(e){}
+ try{const r=await fetch('https://api.aladhan.com/v1/timings/'+Math.floor(Date.now()/1000)+'?latitude='+c.lat+'&longitude='+c.lon+'&method='+m),j=await r.json();times=j.data.timings;localStorage.deenTimes=JSON.stringify({key,t:times})}catch(e){}
+ tick()}
+if(typeof fetchPrayerTimes==='function'){const o=fetchPrayerTimes;fetchPrayerTimes=async function(a,b){try{localStorage.deenCoords=JSON.stringify({lat:a,lon:b})}catch(e){}const r=await o(a,b);load();return r}}
+load();setInterval(tick,1000);
 })();
 </script>
 <script>
