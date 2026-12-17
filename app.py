@@ -116,6 +116,11 @@ class ChatRequest(BaseModel):
     history: List[HistoryItem] = Field(default_factory=list, max_length=40)
 
 
+class TranslateRequest(BaseModel):
+    texts: List[str] = Field(min_length=1, max_length=40)
+    language: str = Field(max_length=30)
+
+
 def build_contents(history: List[HistoryItem], message: str, language: str):
     """Turn recent chat history + the new message into Gemini contents."""
     turns = []
@@ -248,6 +253,45 @@ def chat(request: Request, payload: ChatRequest):
     except Exception:
         logger.exception("Gemini API request failed")
         raise HTTPException(status_code=503, detail="AI service is temporarily unavailable. Please try again.")
+
+
+TRANSLATE_LANGS = {"English", "Hindi", "Bengali", "Malayalam", "Tamil", "Kannada", "Telugu", "Arabic"}
+
+
+@app.post("/translate")
+@limiter.limit("30/minute")
+@limiter.limit("600/day")
+def translate(request: Request, payload: TranslateRequest):
+    if client is None:
+        raise HTTPException(status_code=503, detail="Gemini API key is not configured.")
+    if payload.language not in TRANSLATE_LANGS:
+        raise HTTPException(status_code=400, detail="Unsupported language.")
+    texts = [t[:1500] for t in payload.texts]
+    if sum(len(t) for t in texts) > 24000:
+        raise HTTPException(status_code=413, detail="Too much text.")
+    instruction = (
+        f"Translate every item of the JSON array into {payload.language}. "
+        "Items may be in English, Malayalam or Arabic. Keep Arabic-script text, Quran verses, "
+        "names of Allah, honorifics such as the symbol after the Prophet's name, numbers and symbols unchanged. "
+        f"Use respectful, standard Islamic terminology in {payload.language}. Do not add explanations. "
+        f"Return ONLY a JSON array of exactly {len(texts)} strings in the same order."
+    )
+    try:
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=json.dumps(texts, ensure_ascii=False),
+            config=types.GenerateContentConfig(
+                system_instruction=instruction,
+                response_mime_type="application/json",
+            ),
+        )
+        out = json.loads(response.text or "[]")
+        if not isinstance(out, list) or len(out) != len(texts) or not all(isinstance(x, str) for x in out):
+            raise ValueError("Unexpected translation shape")
+        return {"translations": out, "language": payload.language}
+    except Exception:
+        logger.exception("Translation request failed")
+        raise HTTPException(status_code=503, detail="Translation is temporarily unavailable.")
 
 
 @app.get("/telegram/status")
