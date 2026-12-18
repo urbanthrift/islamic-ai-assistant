@@ -231,6 +231,12 @@ html[data-theme] .rmd .rmd-t{display:block;font-size:13px;letter-spacing:1px;col
 html[data-theme] .rmd .rmd-n b{display:block;font-size:28px;font-variant-numeric:tabular-nums;color:#fff8e6!important}html[data-theme] .rmd .rmd-n small{font-size:11px;color:#c9cde8!important}html[data-theme] .rmd .rmd-note{font-size:11px;color:#9fa7d0!important}
 .m-teach{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.m-teach>span{font-size:26px}.m-teach p{margin:0;padding:10px 12px;border-radius:4px 16px 16px 16px;background:var(--panel2);border:1px solid var(--border);color:var(--white)!important}
 .m-q{margin:14px 0;padding:12px;border-radius:14px;border:1px dashed var(--ring)}.m-q p{margin:0 0 8px;color:var(--white)!important}.m-opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--border);color:var(--gold2)}.m-opt.ok{background:#2e7d4f;color:#fff;border-color:#2e7d4f}.m-opt.bad{background:#8a3b2a;color:#fff;border-color:#8a3b2a}
+.occ{position:relative;max-width:480px;margin:6px auto 18px;padding:22px 18px;border-radius:26px;text-align:center;overflow:hidden;border:1px solid rgba(232,202,124,.4);background:var(--obg,linear-gradient(145deg,#15563e,#041711));box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.occ:before{content:"";position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23d8b45f' stroke-width='1'%3E%3Crect x='15' y='15' width='30' height='30'/%3E%3Crect x='15' y='15' width='30' height='30' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E")}.occ>*{position:relative}
+html[data-theme] .occ small{display:block;color:#e8ca7c!important;letter-spacing:2px;font-size:11px;text-transform:uppercase}.occ-ar{font-family:Amiri,serif;font-size:40px;line-height:1.5;color:#fff6dc;margin:6px 0}
+html[data-theme] .occ h2{color:#fff6dc!important;font-size:24px;margin:2px 0 8px}html[data-theme] .occ p{color:#f4efe0!important;font-size:14px;line-height:1.6;margin:0 0 10px}
+.occ-act{display:flex;gap:10px;margin-top:12px}.occ-act button{flex:1;padding:11px;border-radius:12px;font-weight:700}html[data-theme] .occ .dc-ghost{background:rgba(255,255,255,.12);color:#fff6dc!important;border:1px solid rgba(255,255,255,.3)}
+.hero.v2.compact h1,.hero.v2.compact .sub{display:none}
 </style>
 <script>
 (function(){var t;try{t=localStorage.getItem('deenTheme')}catch(e){}
@@ -255,7 +261,8 @@ setDeenTheme(t)})();
 <main class="main">
  <div class="topbar"><h2>السلام عليكم ورحمة الله وبركاته</h2><select id="language" aria-label="Website language"><option value="English">English</option><option value="Hindi">हिन्दी</option><option value="Bengali">বাংলা</option><option value="Malayalam">മലയാളം</option><option value="Tamil">தமிழ்</option><option value="Kannada">ಕನ್ನಡ</option><option value="Telugu">తెలుగు</option><option value="Arabic">العربية</option></select></div>
  <div id="homePage">
-  <section class="hero v2"><div class="hero-top"><div><div class="greet" id="greet">السلام عليكم</div><h1>Welcome to DeenAI</h1><p class="sub">Your trusted companion for Islamic knowledge</p><p class="date" id="dateLine"></p></div><div class="crescent">☪</div></div><div class="np"><div><small>NEXT PRAYER</small><strong id="npName">—</strong></div><div class="np-r"><b id="npCd"></b><small id="npAt"></small></div></div></section>
+  <section class="occ" id="occ" style="display:none"><small id="occK"></small><div id="occAr" class="occ-ar" dir="rtl"></div><h2 id="occT" class="ai-tr"></h2><p id="occM" class="ai-tr"></p><small id="occH"></small><div class="occ-act"><button type="button" id="occShare" class="np-btn">Share</button><button type="button" id="occSave" class="dc-ghost">Save</button></div><canvas id="occCanvas" width="1080" height="1350" style="display:none"></canvas></section>
+<section class="hero v2"><div class="hero-top"><div><div class="greet" id="greet">السلام عليكم</div><h1>Welcome to DeenAI</h1><p class="sub">Your trusted companion for Islamic knowledge</p><p class="date" id="dateLine"></p></div><div class="crescent">☪</div></div><div class="np"><div><small>NEXT PRAYER</small><strong id="npName">—</strong></div><div class="np-r"><b id="npCd"></b><small id="npAt"></small></div></div></section>
 <section class="rmd" id="rmdCard"><small id="rmdT" class="rmd-t"></small><div id="rmdN" class="rmd-n"></div><small class="rmd-note">Expected start. May change with moon sighting.</small></section>
 <section class="trk"><div class="dc-head"><h3>Today's prayers</h3><span id="trkStreak" class="trk-s"></span></div><div id="trkRow" class="trk-row"></div></section>
 <section class="cont" id="contRead" style="display:none"><button type="button" id="contBtn"><small>Continue reading</small><strong id="contName"></strong></button></section>
@@ -955,12 +962,74 @@ window.madBack=()=>{stopAudio();madHome();$("madCourse").classList.add("hidden")
 window.openMadrasa=function(){hideAllPages();$("madrasaPage").style.display="block";madHome();$("madCourse").classList.add("hidden");$("madHome").classList.remove("hidden");window.scrollTo(0,0)};
 {const f=[...document.querySelectorAll(".feature")].find(b=>(b.getAttribute("onclick")||"").includes("openDua"));if(f){const n=f.cloneNode(true);n.setAttribute("onclick","openMadrasa()");n.querySelector(".emoji").textContent="🎓";n.querySelector("strong").textContent="Online Madrasa";f.parentNode.prepend(n)}}
 
+[["Jumu'ah Mubarak","ജുമുഅ മുബാറക്","जुमा मुबारक","জুমা মোবারক","ஜும்ஆ முபாரக்","ಜುಮಾ ಮುಬಾರಕ್","జుమా ముబారక్"],["Eid Mubarak","ഈദ് മുബാറക്","ईद मुबारक","ঈদ মোবারক","ஈத் முபாரக்","ಈದ್ ಮುಬಾರಕ್","ఈద్ ముబారక్"],["Ramadan Mubarak","റമദാൻ മുബാറക്","रमज़ान मुबारक","রমজান মোবারক","ரமலான் முபாரக்","ರಮಜಾನ್ ಮುಬಾರಕ್","రంజాన్ ముబారక్"],["Coming up","ഉടൻ വരുന്നു","जल्द आ रहा है","শীঘ্রই আসছে","விரைவில்","ಶೀಘ್ರದಲ್ಲೇ","త్వరలో"]].forEach(r=>ORD.forEach((l,i)=>{DICT[l][r[0]]=r[i+1]}));
+/* Hijri calendar with moon-sighting config, Islamic-day banner and greeting cards */
+let HCFG={offset:1,months:{}};try{const c=localStorage.getItem("deenHijri");if(c)HCFG=JSON.parse(c)}catch(e){}
+const MON=["Muharram","Safar","Rabi' al-Awwal","Rabi' al-Thani","Jumada al-Ula","Jumada al-Akhirah","Rajab","Sha'ban","Ramadan","Shawwal","Dhul Qa'dah","Dhul Hijjah"];
+const UQ=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"});
+function uq(d){const o={};UQ.formatToParts(d).forEach(x=>{o[x.type]=+x.value});return{y:o.year,m:o.month,d:o.day}}
+function hijri(d){const b=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const ks=Object.keys(HCFG.months||{}).map(k=>({k,s:new Date(HCFG.months[k]+"T00:00:00")})).filter(x=>!isNaN(x.s)&&x.s<=b).sort((a,c)=>c.s-a.s);
+if(ks.length){const df=Math.round((b-ks[0].s)/864e5);if(df<=29){const q=ks[0].k.split("-").map(Number);return{y:q[0],m:q[1],d:df+1}}}
+const e=new Date(b);e.setDate(e.getDate()-(HCFG.offset|0));return uq(e)}
+function hijriStr(d){const h=hijri(d);return h.d+" "+MON[h.m-1]+" "+h.y+" AH"}
+function hStart(y,m,from){for(let i=0;i<70;i++){const d=new Date(from);d.setDate(d.getDate()+i);const h=hijri(d);if(h.y===y&&h.m===m&&h.d===1)return d}return null}
+function hero(){const h=new Date().getHours(),k=h<5?"Good night":h<12?"Good morning":h<16?"Good afternoon":h<20?"Good evening":"Good night";$("greet").textContent="السلام عليكم • "+deenT(k);const loc=LOC[deenLang()]||"en-IN";$("dateLine").textContent=hijriStr(new Date())+" • "+new Date().toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"short"})}
+const PE={bg:["#0f6b4d","#0a3f2f","#052018"],g:"#f1d58a",g2:"#ffe9a8",ar:"#fff8e6",tx:"#f4efe0",gl:"241,213,138"};
+const EV={jumuah:{k:"Friday",t:"Jumu'ah Mubarak",ar:"جُمُعَة مُبَارَكَة",m:"Blessed Friday. Read Surah Al-Kahf, send abundant salawat upon the Prophet ﷺ, and make dua; Friday has an hour in which duas are accepted.",pal:PALS[0]},
+newyear:{k:"Islamic New Year",t:"Happy Hijri New Year",ar:"كُلُّ عَامٍ وَأَنْتُمْ بِخَيْر",m:"A new Hijri year begins. May it be a year of faith, blessings and good deeds.",pal:PALS[0]},
+ashura:{k:"10 Muharram",t:"Day of Ashura",ar:"يَوْمُ عَاشُورَاء",m:"Fasting on Ashura is hoped to expiate the sins of the previous year. Fast the 9th or the 11th along with it.",pal:PALS[1]},
+mawlid:{k:"12 Rabi' al-Awwal",t:"Mawlid an-Nabi",ar:"الْمَوْلِدُ النَّبَوِيّ",m:"Remembering the birth of the Prophet ﷺ. Send abundant salawat and follow his example.",pal:PE},
+miraj:{k:"27 Rajab",t:"Isra and Mi'raj",ar:"الْإِسْرَاءُ وَالْمِعْرَاج",m:"Remembering the Night Journey and Ascension of the Prophet ﷺ, when the five daily prayers were prescribed.",pal:PALS[1]},
+shaban:{k:"15 Sha'ban",t:"Mid-Sha'ban",ar:"لَيْلَةُ النِّصْفِ مِنْ شَعْبَان",m:"The night of mid-Sha'ban. Many Muslims pray, repent and fast the following day.",pal:PALS[1]},
+ramadan:{k:"1 Ramadan",t:"Ramadan Mubarak",ar:"رَمَضَانُ مُبَارَك",m:"The month of fasting, Quran and mercy has begun. May Allah accept our fasts and prayers.",pal:PALS[1]},
+ramadanday:{k:"Ramadan",t:"Ramadan Mubarak",ar:"رَمَضَانُ كَرِيم",m:"Recite the Quran, keep your prayers, and give in charity. May Allah accept your fasts.",pal:PALS[1]},
+lastten:{k:"The last ten nights",t:"Seek Laylat al-Qadr",ar:"لَيْلَةُ الْقَدْر",m:"Seek Laylat al-Qadr in the last ten nights, especially the odd nights. Pray, recite the Quran and make dua.",pal:PALS[1]},
+eidfitr:{k:"Eid al-Fitr",t:"Eid Mubarak",ar:"عِيدٌ مُبَارَك",m:"Taqabbalallahu minna wa minkum: may Allah accept from us and from you.",pal:PE},
+dhulhijjah:{k:"Dhul Hijjah",t:"The Best Ten Days",ar:"عَشْرُ ذِي الْحِجَّة",m:"These are the best days of the year for good deeds. Increase your dhikr, takbir and fasting.",pal:PE},
+arafah:{k:"9 Dhul Hijjah",t:"Day of Arafah",ar:"يَوْمُ عَرَفَة",m:"For those not performing Hajj, fasting on the Day of Arafah is hoped to expiate the sins of the previous and the coming year.",pal:PE},
+eidadha:{k:"Eid al-Adha",t:"Eid Mubarak",ar:"عِيدٌ مُبَارَك",m:"Remembering the devotion of Ibrahim ﷺ with takbir and sacrifice. Taqabbalallahu minna wa minkum.",pal:PE},
+tashreeq:{k:"11 to 13 Dhul Hijjah",t:"Days of Tashreeq",ar:"أَيَّامُ التَّشْرِيق",m:"Days of eating, drinking and remembering Allah. Fasting is not allowed on these days.",pal:PE}};
+function occFor(d){const h=hijri(d),m=h.m,x=h.d;let major=null,minor=null;
+if(m===1&&x===1)major="newyear";else if(m===1&&x===10)major="ashura";else if(m===3&&x===12)major="mawlid";else if(m===7&&x===27)major="miraj";else if(m===8&&x===15)major="shaban";else if(m===9&&x===1)major="ramadan";else if(m===10&&x===1)major="eidfitr";else if(m===12&&x===9)major="arafah";else if(m===12&&x===10)major="eidadha";else if(m===12&&x>=11&&x<=13)major="tashreeq";
+if(m===9&&x>=2&&x<=20)minor="ramadanday";else if(m===9&&x>=21)minor="lastten";else if(m===12&&x>=1&&x<=8)minor="dhulhijjah";
+return{major,minor,h,fri:d.getDay()===5}}
+let CUR_OCC=null;
+function occRender(){const now=new Date(),o=occFor(now),box=$("occ"),hr=document.querySelector(".hero.v2");let id=null,up=0;
+if(o.major)id=o.major;else if(o.fri)id="jumuah";else if(o.minor)id=o.minor;else{for(let i=1;i<=7&&!id;i++){const d=new Date(now);d.setDate(d.getDate()+i);const q=occFor(d);if(q.major){id=q.major;up=i}}}
+if(!id){box.style.display="none";CUR_OCC=null;if(hr)hr.classList.remove("compact");return}
+const ev=EV[id];CUR_OCC={id,ev,up};box.style.display="block";if(hr)hr.classList.toggle("compact",!up);
+box.style.setProperty("--obg","linear-gradient(145deg,"+ev.pal.bg[0]+","+ev.pal.bg[2]+")");
+$("occK").textContent=up?deenT("Coming up")+" • "+up+" "+deenT("days"):id==="ramadanday"?deenT("Ramadan day")+" "+o.h.d+" / 30":ev.k;
+$("occAr").textContent=ev.ar;const tt=deenT(ev.t),T=$("occT"),M=$("occM");[T,M].forEach(e=>{delete e.dataset.en;delete e.dataset.lang});
+if(tt!==ev.t){T.classList.remove("ai-tr");T.textContent=tt}else{T.classList.add("ai-tr");T.textContent=ev.t}
+M.textContent=up?ev.t+": "+ev.m:ev.m;$("occH").textContent=hijriStr(now);aiScan($("occ"))}
+async function occText(){const ev=CUR_OCC.ev,L=deenLang(),msg=CUR_OCC.up?ev.t+": "+ev.m:ev.m;let T=deenT(ev.t),M=msg;if(L!=="English"){const need=T===ev.t?[ev.t,msg]:[msg],r=await aiTranslate(need,L);if(T===ev.t){T=r[0];M=r[1]}else M=r[0]}return[T,M]}
+async function occDraw(){if(!CUR_OCC)return null;const C=CUR_OCC.ev.pal,tm=await occText(),T=tm[0],M=tm[1],cv=$("occCanvas"),x=cv.getContext("2d"),W=1080,H=1350;
+try{await Promise.all([document.fonts.load("700 60px Amiri"),document.fonts.load('400 34px "Noto Sans Malayalam"')])}catch(e){}
+let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,C.bg[0]);g.addColorStop(.6,C.bg[1]);g.addColorStop(1,C.bg[2]);x.fillStyle=g;x.fillRect(0,0,W,H);
+x.save();x.globalAlpha=.07;x.strokeStyle=C.g;x.lineWidth=2;for(let a=0;a<W;a+=120)for(let b=0;b<H;b+=120){x.strokeRect(a+30,b+30,60,60);x.save();x.translate(a+60,b+60);x.rotate(Math.PI/4);x.strokeRect(-30,-30,60,60);x.restore()}x.restore();
+g=x.createRadialGradient(W/2,330,10,W/2,330,600);g.addColorStop(0,"rgba("+C.gl+",.32)");g.addColorStop(1,"rgba("+C.gl+",0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+x.strokeStyle=C.g;x.lineWidth=3;rr(x,44,44,W-88,H-88,40);x.stroke();x.globalAlpha=.35;rr(x,64,64,W-128,H-128,30);x.stroke();x.globalAlpha=1;
+x.textAlign="center";x.direction="ltr";x.fillStyle=C.g2;x.font="600 32px "+SANS;x.fillText(hijriStr(new Date()),W/2,185);
+block(x,CUR_OCC.ev.ar,z=>"700 "+z+"px Amiri,serif",120,60,880,3,1.6,230,640,C.ar,"rtl");
+x.fillStyle=C.g;x.fillRect(W/2-90,660,180,3);
+block(x,T,z=>"700 "+z+"px "+SANS,66,38,880,3,1.3,690,880,C.g2,"ltr");
+block(x,M,z=>"400 "+z+"px "+SANS,36,24,840,6,1.5,900,1170,C.tx,"ltr");
+x.direction="ltr";x.font="700 42px Amiri,serif";x.fillStyle=C.g2;x.fillText("DeenAI",W/2,1245);x.font="400 22px "+SANS;x.fillStyle=C.tx;x.globalAlpha=.6;x.fillText("urbanthrift.github.io/islamic-ai-assistant",W/2,1282);x.globalAlpha=1;return cv}
+function dl(b,n){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+$("occShare").onclick=async()=>{const cv=await occDraw();if(!cv)return;cv.toBlob(async b=>{const f=new File([b],"deenai-"+CUR_OCC.id+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"DeenAI"})}catch(e){}}else dl(b,f.name)},"image/png")};
+$("occSave").onclick=async()=>{const cv=await occDraw();if(!cv)return;cv.toBlob(b=>dl(b,"deenai-"+CUR_OCC.id+".png"),"image/png")};
+let OD=new Date().toDateString();window.addEventListener("deenlang",occRender);window.addEventListener("hijrichg",()=>{occRender();hero()});
+setInterval(()=>{if(new Date().toDateString()!==OD){OD=new Date().toDateString();occRender();hero()}},60000);
+try{fetch("data/hijri.json?t="+(Date.now()/36e5|0)).then(r=>r.json()).then(j=>{HCFG=j;try{localStorage.setItem("deenHijri",JSON.stringify(j))}catch(e){}window.dispatchEvent(new Event("hijrichg"))}).catch(()=>{})}catch(e){}
+occRender();hero();
 [["Ramadan begins in","റമദാൻ തുടങ്ങാൻ","रमज़ान शुरू होने में","রমজান শুরু হতে","ரமலான் தொடங்க","ರಮಜಾನ್ ಆರಂಭಕ್ಕೆ","రంజాన్ ప్రారంభానికి"],["days","ദിവസം","दिन","দিন","நாட்கள்","ದಿನ","రోజులు"],["hours","മണിക്കൂർ","घंटे","ঘণ্টা","மணி","ಗಂಟೆ","గంటలు"],["min","മിനിറ്റ്","मिनट","মিনিট","நிமிடம்","ನಿಮಿಷ","నిమిషాలు"],["sec","സെക്കൻഡ്","सेकंड","সেকেন্ড","விநாடி","ಸೆಕೆಂಡ್","సెకన్లు"],["Ramadan day","റമദാൻ ദിനം","रमज़ान का दिन","রমজানের দিন","ரமலான் நாள்","ರಮಜಾನ್ ದಿನ","రంజాన్ రోజు"],["Iftar in","ഇഫ്താറിലേക്ക്","इफ़्तार में","ইফতারে বাকি","இஃப்தார் வரை","ಇಫ್ತಾರ್‌ಗೆ","ఇఫ్తార్‌కు"],["Expected start. May change with moon sighting.","പ്രതീക്ഷിക്കുന്ന തീയതി. ചന്ദ്രദർശനം അനുസരിച്ച് മാറാം.","अनुमानित तिथि। चाँद दिखने पर बदल सकती है।","প্রত্যাশিত তারিখ। চাঁদ দেখার উপর নির্ভর করে বদলাতে পারে।","எதிர்பார்க்கப்படும் தேதி. பிறை பார்ப்பதைப் பொறுத்து மாறலாம்.","ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ. ಚಂದ್ರದರ್ಶನದ ಮೇಲೆ ಬದಲಾಗಬಹುದು.","అంచనా తేదీ. చంద్రదర్శనాన్ని బట్టి మారవచ్చు."]].forEach(r=>ORD.forEach((l,i)=>{DICT[l][r[0]]=r[i+1]}));
-{const RS=new Date(2027,1,9,0,0,0),RE=new Date(2027,2,11,0,0,0),card=$("rmdCard"),tile=(n,k)=>"<div><b>"+p(n)+"</b><small>"+deenT(k)+"</small></div>";
+{let RS=hStart(1448,9,new Date(2027,0,25))||new Date(2027,1,9),RE=hStart(1448,10,new Date(2027,2,1))||new Date(2027,2,11);const card=$("rmdCard"),tile=(n,k)=>"<div><b>"+p(n)+"</b><small>"+deenT(k)+"</small></div>";
 function rmd(){const n=new Date();if(n>=RE){card.style.display="none";return}card.style.display="block";
 if(n<RS){const t=Math.floor((RS-n)/1000);$("rmdT").textContent=deenT("Ramadan begins in");$("rmdN").innerHTML=tile(t/86400|0,"days")+tile(t%86400/3600|0,"hours")+tile(t%3600/60|0,"min")+tile(t%60,"sec")}
 else{const day=Math.min(30,Math.floor((n-RS)/86400000)+1);$("rmdT").textContent=deenT("Ramadan day")+" "+day+" / 30";if(times&&times.Maghrib){const [a,b]=times.Maghrib.slice(0,5).split(":").map(Number),f=new Date();f.setHours(a,b,0,0);const t=Math.max(0,Math.floor((f-n)/1000));$("rmdN").innerHTML=tile(t/3600|0,"hours")+tile(t%3600/60|0,"min")+tile(t%60,"sec");$("rmdT").textContent+=" • "+deenT("Iftar in")}else $("rmdN").innerHTML='<button class="np-btn" onclick="openPrayer()">📍 '+deenT("Enable location")+"</button>"}}
-window.addEventListener("deenlang",rmd);rmd();setInterval(rmd,1000)}
+window.addEventListener("hijrichg",()=>{RS=hStart(1448,9,new Date(2027,0,25))||RS;RE=hStart(1448,10,new Date(2027,2,1))||RE;rmd()});window.addEventListener("deenlang",rmd);rmd();setInterval(rmd,1000)}
 load();setInterval(tick,1000);applyDeenAILanguage(deenLang());
 })();
 </script>
