@@ -1,4 +1,4 @@
-const VERSION = 'deenai-v6';
+const VERSION = 'deenai-v7';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
