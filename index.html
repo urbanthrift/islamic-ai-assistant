@@ -249,6 +249,9 @@ html[data-theme] .occ h2{color:#fff6dc!important;font-size:24px;margin:2px 0 8px
 #stCartBtn{display:none;position:fixed;left:14px;bottom:calc(94px + env(safe-area-inset-bottom));z-index:70;padding:12px 16px;border-radius:30px;font-weight:700;border:0;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .st-sheet{position:fixed;inset:0;z-index:95;visibility:hidden}.st-sheet.open{visibility:visible}.st-sheet .sb{position:absolute;inset:0;background:rgba(0,0,0,.55)}.st-sheet .sc{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom));background:var(--bg);border-radius:26px 26px 0 0;border-top:1px solid var(--ring)}
 .st-ci{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);color:var(--white)}.st-tot{display:flex;justify-content:space-between;font-size:18px;padding:12px 0;color:var(--gold2)}.st-form input,.st-form textarea,.st-form select{width:100%;margin:5px 0;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--white)}.st-form .bad{border-color:#c0594a}.st-msg{color:#c0594a;font-size:13px;margin:6px 0}
+.top-store{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:6px 0 2px;padding:12px 16px;border-radius:16px;border:0;font-weight:800;font-size:15px;background:linear-gradient(135deg,#e8ca7c,#c9a14a);color:#10251b;box-shadow:0 8px 22px rgba(201,161,74,.35);cursor:pointer}
+.top-store span{color:#10251b}.ts-badge{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#c0392b;color:#fff;font-size:12px;line-height:20px;text-align:center}
+@media(max-width:760px){.top-store{width:auto;margin:0 0 0 auto;padding:9px 14px;font-size:14px;border-radius:14px;box-shadow:0 4px 14px rgba(201,161,74,.35)}.sidebar .brand{flex:1}}
 </style>
 <script>
 (function(){var t;try{t=localStorage.getItem('deenTheme')}catch(e){}
@@ -263,6 +266,7 @@ setDeenTheme(t)})();
 <div class="app">
 <aside class="sidebar">
  <div class="brand"><img src="deenai-logo.png" alt="DeenAI Logo"><div><h2>DeenAI</h2><small>Learn • Ask • Grow</small></div></div>
+  <button type="button" class="top-store" id="topStore" onclick="openStore()" aria-label="Store">🛍️ <span>Store</span><i id="topStoreCount" class="ts-badge" style="display:none">0</i></button>
  
  <div class="section-label">CHAT HISTORY</div><div id="history" class="history-list"></div>
  <div class="sidebar-footer">
@@ -1039,7 +1043,7 @@ let STO={"whatsapp":"","categories":[{"id":"food","icon":"🌴","name":"Dates an
 let STCART={};try{STCART=JSON.parse(localStorage.deenCart||"{}")}catch(e){}
 const stMoney=n=>"₹"+Number(n).toLocaleString("en-IN"),stVis=()=>STO.products.filter(x=>!x.demo||STDEMO),stOpen=c=>(!c.soon||STDEMO)&&stVis().some(x=>x.cat===c.id);
 const stCnt=()=>Object.values(STCART).reduce((a,b)=>a+b,0);
-function cartSave(){try{localStorage.deenCart=JSON.stringify(STCART)}catch(e){}$("stCount").textContent=stCnt()}
+function cartSave(){try{localStorage.deenCart=JSON.stringify(STCART)}catch(e){}const n=stCnt();$("stCount").textContent=n;const b=$("topStoreCount");if(b){b.textContent=n;b.style.display=n?"inline-block":"none"}}
 async function stLoad(){if(STL)return;try{STO=await fetch("data/store.json?t="+(Date.now()/36e5|0)).then(r=>r.json());STL=true}catch(e){}}
 function stHome(){$("stCat").classList.add("hidden");$("stHome").classList.remove("hidden");stCur=null;
 $("stHome").innerHTML='<div class="st-grid">'+STO.categories.map(c=>{const n=stVis().filter(x=>x.cat===c.id).length;return'<button type="button" class="st-cat" data-c="'+c.id+'"><span class="st-ic">'+c.icon+'</span><b class="ai-tr">'+esc(c.name)+'</b><small class="ai-tr">'+esc(c.desc||"")+"</small>"+(stOpen(c)?"<em>"+n+"</em>":'<span class="st-soon">'+deenT("Coming soon")+"</span>")+"</button>"}).join("")+"</div>"}
