@@ -1,0 +1,19 @@
+{
+  "whatsapp": "",
+  "note": "Put the WhatsApp order number in 'whatsapp' with country code and no plus sign, e.g. 919876543210. To open a category set 'soon' to false and add products. Products marked demo:true are only visible when the page is opened with ?storedemo=1 (for testing).",
+  "categories": [
+    {"id": "food", "icon": "🌴", "name": "Dates and Food", "desc": "Ajwa, Medjool and gift boxes", "soon": true},
+    {"id": "prayer", "icon": "🕌", "name": "Prayer Essentials", "desc": "Prayer mats, caps and more", "soon": true},
+    {"id": "quran", "icon": "📖", "name": "Quran", "desc": "Mushaf with translations", "soon": true},
+    {"id": "books", "icon": "📚", "name": "Islamic Books", "desc": "Books for adults and children", "soon": true},
+    {"id": "tasbih", "icon": "📿", "name": "Tasbih and Malas", "desc": "Tasbih in many styles", "soon": true},
+    {"id": "attar", "icon": "🧴", "name": "Attar and Fragrances", "desc": "Alcohol-free attar", "soon": true},
+    {"id": "souvenir", "icon": "🎁", "name": "Islamic Souvenirs", "desc": "Gifts and keepsakes", "soon": true},
+    {"id": "eid", "icon": "🌙", "name": "Eid Gift Hampers", "desc": "Ready-made gift hampers", "soon": true}
+  ],
+  "products": [
+    {"id": "demo-dates", "cat": "food", "name": "Sample Dates Box 500 g", "desc": "Sample product for testing the cart.", "price": 499, "mrp": 599, "icon": "🌴", "img": "", "stock": 20, "demo": true},
+    {"id": "demo-mat", "cat": "prayer", "name": "Sample Prayer Mat", "desc": "Sample product for testing the cart.", "price": 349, "mrp": 0, "icon": "🕌", "img": "", "stock": 10, "demo": true},
+    {"id": "demo-tasbih", "cat": "tasbih", "name": "Sample Tasbih (33 beads)", "desc": "Sample product for testing the cart.", "price": 149, "mrp": 0, "icon": "📿", "img": "", "stock": 0, "demo": true}
+  ]
+}
