@@ -1,4 +1,4 @@
-const VERSION = 'deenai-v17';
+const VERSION = 'deenai-v18';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -27,7 +27,7 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  if (url.pathname.endsWith('/hijri.json') || url.pathname.endsWith('/store.json')) {
+  if (url.pathname.endsWith('/hijri.json') || url.pathname.endsWith('/store.json') || url.pathname.endsWith('/support.json') || url.pathname.endsWith('/sponsors.json')) {
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); return r; }).catch(() => caches.match(req, { ignoreSearch: true })));
     return;
   }
