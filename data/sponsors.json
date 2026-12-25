@@ -1,0 +1,6 @@
+{
+  "note": "Add a sponsor by setting active to true and filling name, line, dates (YYYY-MM-DD) and either url (https) or whatsapp (country code, no plus). Sponsored slides appear in the home banner and are included in the shareable card.",
+  "sponsors": [
+    {"id": "example", "active": false, "name": "Sponsor name", "line": "Iftar sponsored by Sponsor name. Visit us for Ramadan offers.", "ar": "", "from": "2027-02-01", "until": "2027-03-10", "url": "", "whatsapp": ""}
+  ]
+}
