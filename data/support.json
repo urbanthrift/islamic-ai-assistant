@@ -1,0 +1,6 @@
+{
+  "note": "Fill in either payment links (for example Razorpay Payment Links) for each amount, or a UPI id. If both are empty the buttons show Coming soon. UPI links open the user's UPI app with the amount filled in.",
+  "upi": "",
+  "upiName": "",
+  "links": {"49": "", "99": "", "199": ""}
+}
